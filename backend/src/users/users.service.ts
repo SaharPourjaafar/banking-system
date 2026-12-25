@@ -34,4 +34,11 @@ export class UsersService {
       .where('user.email = :email', { email })
       .getOne();
   }
+
+  async updatePassword(userId: number, hashedPassword: string): Promise<void> {
+  await this.userRepository.update(
+    { id: userId },
+    { password: hashedPassword },
+  );
+}
 }
