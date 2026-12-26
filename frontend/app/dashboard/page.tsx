@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -72,12 +72,12 @@ type ApiResult<T> = {
 };
 
 const navigation = [
-  { label: "Overview", icon: "â—«", active: true },
-  { label: "Transactions", icon: "â†”", active: false },
-  { label: "Categories", icon: "â–¦", active: false },
-  { label: "Budgets", icon: "â—·", active: false },
-  { label: "Financial Goals", icon: "âœ§", active: false },
-  { label: "Reports", icon: "â–¥", active: false },
+  { label: "Overview", icon: "◫", active: true },
+  { label: "Transactions", icon: "↔", active: false },
+  { label: "Categories", icon: "▦", active: false },
+  { label: "Budgets", icon: "◷", active: false },
+  { label: "Financial Goals", icon: "✧", active: false },
+  { label: "Reports", icon: "▥", active: false },
 ];
 
 async function fetchApi<T>(url: string): Promise<ApiResult<T>> {
@@ -391,13 +391,13 @@ export default function DashboardPage() {
 
           <nav className="space-y-2">
             {navigation.map((item) => (
-              (item.label === "Transactions" || item.label === "Budgets") ? (
+              (item.label === "Transactions" || item.label === "Budgets" || item.label === "Financial Goals") ? (
                 <Link
                   key={item.label}
-                  href={item.label === "Transactions" ? "/transactions" : "/budgets"}
+                  href={item.label === "Transactions" ? "/transactions" : item.label === "Budgets" ? "/budgets" : "/financial-goals"}
                   className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#849890] transition hover:bg-[#e4f6ed] hover:text-[#16876b]"
                 >
-                  <span className="text-lg">{item.label === "Transactions" ? "↔" : "◷"}</span>
+                  <span className="text-lg">{item.label === "Transactions" ? "↔" : item.label === "Budgets" ? "◷" : "◎"}</span>
                   {item.label}
                 </Link>
               ) : (
@@ -427,7 +427,6 @@ export default function DashboardPage() {
           </nav>
 
           <div className="mt-auto rounded-2xl bg-gradient-to-br from-[#e2f6ec] to-[#e6efff] p-5">
-            <div className="mb-3 text-2xl">ًںŒ±</div>
             <p className="text-sm font-bold text-[#285448]">
               Small steps matter
             </p>
@@ -496,21 +495,21 @@ export default function DashboardPage() {
                 title: "Total Income",
                 value: summary?.totalIncome,
                 subtitle: "Selected month",
-                icon: "â†—",
+                icon: "↗",
                 color: "bg-[#e2f6ec] text-[#16876b]",
               },
               {
                 title: "Total Expenses",
                 value: summary?.totalExpense,
                 subtitle: "Selected month",
-                icon: "â†ک",
+                icon: "↘",
                 color: "bg-[#fff0e9] text-[#d77b55]",
               },
               {
                 title: "Balance",
                 value: summary?.balance,
                 subtitle: "Income minus expenses",
-                icon: "â—ˆ",
+                icon: "◈",
                 color: "bg-[#e9efff] text-[#6685c7]",
               },
             ].map((card) => (
@@ -611,7 +610,7 @@ export default function DashboardPage() {
                 </div>
               ) : (
                 <div className="mt-8 flex h-48 flex-col items-center justify-center rounded-xl border border-dashed border-[#dceae3] bg-[#fbfdfc]">
-                  <span className="text-3xl text-[#9bcfba]">â–¥</span>
+                  <span className="text-3xl text-[#9bcfba]">▥</span>
                   <p className="mt-3 text-sm font-semibold text-[#648177]">
                     No report data available
                   </p>
@@ -656,7 +655,7 @@ export default function DashboardPage() {
                 </div>
               ) : (
                 <div className="mt-8 flex h-48 flex-col items-center justify-center rounded-xl border border-dashed border-[#dceae3] bg-[#fbfdfc]">
-                  <span className="text-3xl text-[#9bcfba]">â—‰</span>
+                  <span className="text-3xl text-[#9bcfba]">◉</span>
                   <p className="mt-3 text-sm font-semibold text-[#648177]">
                     No expense data yet
                   </p>
@@ -679,7 +678,7 @@ export default function DashboardPage() {
                     Your latest income and expenses
                   </p>
                 </div>
-                <span className="text-lg text-[#9bcfba]">â†”</span>
+                <span className="text-lg text-[#9bcfba]">↔</span>
               </div>
 
               {recentTransactions.length > 0 ? (
@@ -700,7 +699,7 @@ export default function DashboardPage() {
                                 : "bg-[#fff0e9] text-[#d77b55]"
                             }`}
                           >
-                            {isIncome ? "â†—" : "â†ک"}
+                            {isIncome ? "↗" : "↘"}
                           </div>
                           <div className="min-w-0">
                             <p className="truncate text-sm font-semibold text-[#35594f]">
@@ -747,7 +746,7 @@ export default function DashboardPage() {
                     Track your plans and progress
                   </p>
                 </div>
-                <span className="text-lg text-[#9bcfba]">âœ§</span>
+                <span className="text-lg text-[#9bcfba]">✧</span>
               </div>
 
               <div className="mt-6 space-y-6">

@@ -6,3 +6,14 @@ export async function GET() {
 
   return NextResponse.json(result.data, { status: result.status });
 }
+
+export async function POST(request: Request) {
+  const body = await request.text();
+
+  const result = await protectedBackendRequest("/financial-goals", {
+    method: "POST",
+    body,
+  });
+
+  return NextResponse.json(result.data, { status: result.status });
+}

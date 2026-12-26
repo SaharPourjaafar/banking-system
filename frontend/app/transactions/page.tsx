@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
@@ -337,7 +337,7 @@ export default function TransactionsPage() {
               href="/dashboard"
               className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#849890] transition hover:bg-[#f5faf8] hover:text-[#16876b]"
             >
-              <span className="text-lg">â—‰</span>
+              <span className="text-lg">◉</span>
               Overview
             </Link>
             <Link
@@ -354,7 +354,14 @@ export default function TransactionsPage() {
               <span className="text-lg">◷</span>
               Budgets
             </Link>
-            {["Categories", "Financial Goals", "Reports"].map(
+            <Link
+              href="/financial-goals"
+              className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#849890] transition hover:bg-[#e4f6ed] hover:text-[#16876b]"
+            >
+              <span className="text-lg">◎</span>
+              Financial Goals
+            </Link>
+            {["Categories", "Reports"].map(
               (label) => (
                 <div
                   key={label}
@@ -372,7 +379,6 @@ export default function TransactionsPage() {
           </nav>
 
           <div className="mt-auto rounded-2xl bg-gradient-to-br from-[#e2f6ec] to-[#e6efff] p-5">
-            <div className="mb-3 text-2xl">ًںŒ±</div>
             <p className="text-sm font-bold text-[#285448]">
               Small steps matter
             </p>
@@ -716,7 +722,7 @@ export default function TransactionsPage() {
                               : "bg-[#fff0e9] text-[#d77b55]"
                           }`}
                         >
-                          {isIncome ? "+" : "âˆ’"}
+                          {isIncome ? "+" : "−"}
                         </div>
                         <div className="min-w-0">
                           <p className="truncate text-sm font-semibold text-[#35594f]">
@@ -738,7 +744,7 @@ export default function TransactionsPage() {
                             isIncome ? "text-[#16876b]" : "text-[#d77b55]"
                           }`}
                         >
-                          {isIncome ? "+" : "âˆ’"}
+                          {isIncome ? "+" : "−"}
                           {formatAmount(transaction.amount)}
                         </p>
                         <p className="mt-1 text-xs capitalize text-[#a0b1aa]">
@@ -751,7 +757,7 @@ export default function TransactionsPage() {
               </div>
             ) : (
               <div className="mt-5 rounded-xl border border-dashed border-[#dceae3] bg-[#fbfdfc] px-4 py-14 text-center">
-                <div className="text-3xl text-[#9bcfba]">â†”</div>
+                <div className="text-3xl text-[#9bcfba]">↔</div>
                 <p className="mt-3 text-sm font-semibold text-[#648177]">
                   {transactions.length === 0
                     ? "No transactions yet"
