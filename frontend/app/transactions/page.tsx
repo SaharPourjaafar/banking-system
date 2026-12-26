@@ -344,7 +344,7 @@ export default function TransactionsPage() {
               href="/transactions"
               className="flex items-center gap-3 rounded-xl bg-[#e4f6ed] px-4 py-3 text-sm font-semibold text-[#16876b]"
             >
-              <span className="text-lg">â†”</span>
+              <span className="text-lg">↔</span>
               Transactions
             </Link>
             <Link
