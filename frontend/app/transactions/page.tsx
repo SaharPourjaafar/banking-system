@@ -361,21 +361,18 @@ export default function TransactionsPage() {
               <span className="text-lg">◎</span>
               Financial Goals
             </Link>
-            {["Categories", "Reports"].map(
-              (label) => (
-                <div
-                  key={label}
-                  title="This section will be implemented next"
-                  className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#849890] opacity-60"
-                >
-                  <span className="text-lg">·</span>
-                  {label}
-                  <span className="ml-auto text-[10px] text-[#a9b8b2]">
-                    Soon
-                  </span>
-                </div>
-              ),
-            )}
+            <Link
+              href="/categories"
+              className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#849890] transition hover:bg-[#e4f6ed] hover:text-[#16876b]"
+            >
+              <span className="text-lg">▦</span>
+              Categories
+            </Link>
+            <div className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#849890] opacity-60">
+              <span className="text-lg">▤</span>
+              Reports
+              <span className="ml-auto text-[10px] text-[#a9b8b2]">Soon</span>
+            </div>
           </nav>
 
           <div className="mt-auto rounded-2xl bg-gradient-to-br from-[#e2f6ec] to-[#e6efff] p-5">

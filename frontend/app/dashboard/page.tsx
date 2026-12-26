@@ -391,13 +391,13 @@ export default function DashboardPage() {
 
           <nav className="space-y-2">
             {navigation.map((item) => (
-              (item.label === "Transactions" || item.label === "Budgets" || item.label === "Financial Goals") ? (
+              (item.label === "Transactions" || item.label === "Categories" || item.label === "Budgets" || item.label === "Financial Goals") ? (
                 <Link
                   key={item.label}
-                  href={item.label === "Transactions" ? "/transactions" : item.label === "Budgets" ? "/budgets" : "/financial-goals"}
+                  href={item.label === "Transactions" ? "/transactions" : item.label === "Categories" ? "/categories" : item.label === "Budgets" ? "/budgets" : "/financial-goals"}
                   className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#849890] transition hover:bg-[#e4f6ed] hover:text-[#16876b]"
                 >
-                  <span className="text-lg">{item.label === "Transactions" ? "↔" : item.label === "Budgets" ? "◷" : "◎"}</span>
+                  <span className="text-lg">{item.label === "Transactions" ? "↔" : item.label === "Categories" ? "▦" : item.label === "Budgets" ? "◷" : "◎"}</span>
                   {item.label}
                 </Link>
               ) : (

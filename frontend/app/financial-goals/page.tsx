@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
@@ -479,11 +479,13 @@ export default function FinancialGoalsPage() {
               Transactions
             </Link>
 
-            <div className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#849890] opacity-60">
+            <Link
+              href="/categories"
+              className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#849890] transition hover:bg-[#e4f6ed] hover:text-[#16876b]"
+            >
               <span className="text-lg">▦</span>
               Categories
-              <span className="ml-auto text-[9px]">SOON</span>
-            </div>
+            </Link>
 
             <Link href="/budgets" className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#849890] transition hover:bg-[#f5faf8] hover:text-[#16876b]">
               <span className="text-lg">◷</span>
