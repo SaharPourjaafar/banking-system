@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
@@ -337,17 +337,24 @@ export default function TransactionsPage() {
               href="/dashboard"
               className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#849890] transition hover:bg-[#f5faf8] hover:text-[#16876b]"
             >
-              <span className="text-lg">◉</span>
+              <span className="text-lg">â—‰</span>
               Overview
             </Link>
             <Link
               href="/transactions"
               className="flex items-center gap-3 rounded-xl bg-[#e4f6ed] px-4 py-3 text-sm font-semibold text-[#16876b]"
             >
-              <span className="text-lg">↔</span>
+              <span className="text-lg">â†”</span>
               Transactions
             </Link>
-            {["Categories", "Budgets", "Financial Goals", "Reports"].map(
+            <Link
+              href="/budgets"
+              className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#849890] transition hover:bg-[#e4f6ed] hover:text-[#16876b]"
+            >
+              <span className="text-lg">◷</span>
+              Budgets
+            </Link>
+            {["Categories", "Financial Goals", "Reports"].map(
               (label) => (
                 <div
                   key={label}
@@ -365,7 +372,7 @@ export default function TransactionsPage() {
           </nav>
 
           <div className="mt-auto rounded-2xl bg-gradient-to-br from-[#e2f6ec] to-[#e6efff] p-5">
-            <div className="mb-3 text-2xl">🌱</div>
+            <div className="mb-3 text-2xl">ًںŒ±</div>
             <p className="text-sm font-bold text-[#285448]">
               Small steps matter
             </p>
@@ -422,7 +429,7 @@ export default function TransactionsPage() {
                 className="font-bold"
                 aria-label="Dismiss error"
               >
-                ×
+                أ—
               </button>
             </div>
           )}
@@ -436,7 +443,7 @@ export default function TransactionsPage() {
                 className="font-bold"
                 aria-label="Dismiss message"
               >
-                ×
+                أ—
               </button>
             </div>
           )}
@@ -487,7 +494,7 @@ export default function TransactionsPage() {
                   onClick={() => setShowTransactionForm(false)}
                   className="rounded-lg px-3 py-2 text-sm text-[#82958f] hover:bg-[#f5faf8]"
                 >
-                  Close ×
+                  Close أ—
                 </button>
               </div>
 
@@ -709,7 +716,7 @@ export default function TransactionsPage() {
                               : "bg-[#fff0e9] text-[#d77b55]"
                           }`}
                         >
-                          {isIncome ? "+" : "−"}
+                          {isIncome ? "+" : "âˆ’"}
                         </div>
                         <div className="min-w-0">
                           <p className="truncate text-sm font-semibold text-[#35594f]">
@@ -719,7 +726,7 @@ export default function TransactionsPage() {
                           </p>
                           <p className="mt-1 text-xs text-[#a0b1aa]">
                             {transaction.category?.name || "Uncategorized"}
-                            {" · "}
+                            {" آ· "}
                             {formatDate(transaction.transactionDate)}
                           </p>
                         </div>
@@ -731,7 +738,7 @@ export default function TransactionsPage() {
                             isIncome ? "text-[#16876b]" : "text-[#d77b55]"
                           }`}
                         >
-                          {isIncome ? "+" : "−"}
+                          {isIncome ? "+" : "âˆ’"}
                           {formatAmount(transaction.amount)}
                         </p>
                         <p className="mt-1 text-xs capitalize text-[#a0b1aa]">
@@ -744,7 +751,7 @@ export default function TransactionsPage() {
               </div>
             ) : (
               <div className="mt-5 rounded-xl border border-dashed border-[#dceae3] bg-[#fbfdfc] px-4 py-14 text-center">
-                <div className="text-3xl text-[#9bcfba]">↔</div>
+                <div className="text-3xl text-[#9bcfba]">â†”</div>
                 <p className="mt-3 text-sm font-semibold text-[#648177]">
                   {transactions.length === 0
                     ? "No transactions yet"
@@ -769,10 +776,11 @@ export default function TransactionsPage() {
           </section>
 
           <footer className="mt-10 border-t border-[#e8efec] pt-6 text-center text-xs text-[#a0b1aa]">
-            © 2026 Mintly. Personal Finance Management.
+            آ© 2026 Mintly. Personal Finance Management.
           </footer>
         </section>
       </div>
     </main>
   );
 }
+
