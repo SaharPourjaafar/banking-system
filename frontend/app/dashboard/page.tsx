@@ -391,27 +391,38 @@ export default function DashboardPage() {
 
           <nav className="space-y-2">
             {navigation.map((item) => (
-              <div
-                key={item.label}
-                title={
-                  item.active
-                    ? "Current page"
-                    : "This section will be implemented next"
-                }
-                className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium ${
-                  item.active
-                    ? "bg-[#e4f6ed] text-[#16876b]"
-                    : "text-[#849890] opacity-70"
-                }`}
-              >
-                <span className="text-lg">{item.icon}</span>
-                {item.label}
-                {!item.active && (
-                  <span className="ml-auto text-[10px] text-[#a9b8b2]">
-                    Soon
-                  </span>
-                )}
-              </div>
+              item.label === "Transactions" ? (
+                <Link
+                  key={item.label}
+                  href="/transactions"
+                  className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#849890] transition hover:bg-[#e4f6ed] hover:text-[#16876b]"
+                >
+                  <span className="text-lg">↔</span>
+                  {item.label}
+                </Link>
+              ) : (
+                <div
+                  key={item.label}
+                  title={
+                    item.active
+                      ? "Current page"
+                      : "This section will be implemented next"
+                  }
+                  className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium ${
+                    item.active
+                      ? "bg-[#e4f6ed] text-[#16876b]"
+                      : "text-[#849890] opacity-70"
+                  }`}
+                >
+                  <span className="text-lg">{item.icon}</span>
+                  {item.label}
+                  {!item.active && (
+                    <span className="ml-auto text-[10px] text-[#a9b8b2]">
+                      Soon
+                    </span>
+                  )}
+                </div>
+              )
             ))}
           </nav>
 
