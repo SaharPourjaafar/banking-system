@@ -71,15 +71,6 @@ type ApiResult<T> = {
   data: T | null;
 };
 
-const navigation = [
-  { label: "Overview", icon: "◫", active: true },
-  { label: "Transactions", icon: "↔", active: false },
-  { label: "Categories", icon: "▦", active: false },
-  { label: "Budgets", icon: "◷", active: false },
-  { label: "Financial Goals", icon: "✧", active: false },
-  { label: "Reports", icon: "▥", active: false },
-];
-
 async function fetchApi<T>(url: string): Promise<ApiResult<T>> {
   try {
     const response = await fetch(url, {
@@ -390,41 +381,39 @@ export default function DashboardPage() {
           </p>
 
           <nav className="space-y-2">
-            {navigation.map((item) => (
-              (item.label === "Transactions" || item.label === "Categories" || item.label === "Budgets" || item.label === "Financial Goals") ? (
-                <Link
-                  key={item.label}
-                  href={item.label === "Transactions" ? "/transactions" : item.label === "Categories" ? "/categories" : item.label === "Budgets" ? "/budgets" : "/financial-goals"}
-                  className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#849890] transition hover:bg-[#e4f6ed] hover:text-[#16876b]"
-                >
-                  <span className="text-lg">{item.label === "Transactions" ? "↔" : item.label === "Categories" ? "▦" : item.label === "Budgets" ? "◷" : "◎"}</span>
-                  {item.label}
-                </Link>
-              ) : (
-                <div
-                  key={item.label}
-                  title={
-                    item.active
-                      ? "Current page"
-                      : "This section will be implemented next"
-                  }
-                  className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium ${
-                    item.active
-                      ? "bg-[#e4f6ed] text-[#16876b]"
-                      : "text-[#849890] opacity-70"
-                  }`}
-                >
-                  <span className="text-lg">{item.icon}</span>
-                  {item.label}
-                  {!item.active && (
-                    <span className="ml-auto text-[10px] text-[#a9b8b2]">
-                      Soon
-                    </span>
-                  )}
-                </div>
-              )
-            ))}
-          </nav>
+  {[
+    { label: "Overview", href: "/dashboard", icon: "◉" },
+    { label: "Transactions", href: "/transactions", icon: "↔" },
+    { label: "Categories", href: "/categories", icon: "▦" },
+    { label: "Budgets", href: "/budgets", icon: "◷" },
+    { label: "Financial Goals", href: "/financial-goals", icon: "◎" },
+    { label: "Reports", href: "/reports", icon: "▥" },
+  ].map((item) => {
+    const isActive = item.href === "/dashboard";
+
+    return (
+      <Link
+        key={item.href}
+        href={item.href}
+        aria-current={isActive ? "page" : undefined}
+        className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition ${
+          isActive
+            ? "bg-[#e4f6ed] text-[#16876b]"
+            : "text-[#849890] hover:bg-[#e4f6ed] hover:text-[#16876b]"
+        }`}
+      >
+        <span className="text-lg">{item.icon}</span>
+        <span>{item.label}</span>
+        {isActive && (
+          <span
+            className="ml-auto h-2 w-2 rounded-full bg-[#16876b]"
+            aria-hidden="true"
+          />
+        )}
+      </Link>
+    );
+  })}
+</nav>
 
           <div className="mt-auto rounded-2xl bg-gradient-to-br from-[#e2f6ec] to-[#e6efff] p-5">
             <p className="text-sm font-bold text-[#285448]">
