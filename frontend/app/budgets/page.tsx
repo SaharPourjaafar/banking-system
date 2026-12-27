@@ -92,6 +92,20 @@ function getDefaultDates() {
 
 export default function BudgetsPage() {
   const router = useRouter();
+  const [signingOut, setSigningOut] = useState(false);
+
+  async function handleSignOut() {
+    setSigningOut(true);
+
+    try {
+      await fetch("/api/auth/logout", {
+        method: "POST",
+      });
+    } finally {
+      router.replace("/login");
+      router.refresh();
+    }
+  }
 
   const [budgets, setBudgets] = useState<Budget[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
@@ -406,62 +420,57 @@ export default function BudgetsPage() {
             Workspace
           </p>
 
-          <nav className="space-y-1">
-            <Link
-              href="/dashboard"
-              className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#849890] transition hover:bg-[#f5faf8] hover:text-[#16876b]"
-            >
-              <span className="text-lg">◉</span>
-              Overview
-            </Link>
+          <nav className="space-y-2">
+  {[
+    { label: "Overview", href: "/dashboard", icon: "◉" },
+    { label: "Transactions", href: "/transactions", icon: "↔" },
+    { label: "Categories", href: "/categories", icon: "▦" },
+    { label: "Budgets", href: "/budgets", icon: "◷" },
+    { label: "Financial Goals", href: "/financial-goals", icon: "◎" },
+    { label: "Reports", href: "/reports", icon: "▥" },
+  ].map((item) => {
+    const isActive = item.href === "/budgets";
 
-            <Link
-              href="/transactions"
-              className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#849890] transition hover:bg-[#f5faf8] hover:text-[#16876b]"
-            >
-              <span className="text-lg">↔</span>
-              Transactions
-            </Link>
+    return (
+      <Link
+        key={item.href}
+        href={item.href}
+        aria-current={isActive ? "page" : undefined}
+        className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition ${
+          isActive
+            ? "bg-[#e4f6ed] text-[#16876b]"
+            : "text-[#849890] hover:bg-[#e4f6ed] hover:text-[#16876b]"
+        }`}
+      >
+        <span className="text-lg">{item.icon}</span>
+        <span>{item.label}</span>
+        {isActive && (
+          <span
+            className="ml-auto h-2 w-2 rounded-full bg-[#16876b]"
+            aria-hidden="true"
+          />
+        )}
+      </Link>
+    );
+  })}
+</nav>
 
-            <Link
-              href="/categories"
-              className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#849890] transition hover:bg-[#e4f6ed] hover:text-[#16876b]"
-            >
-              <span className="text-lg">▦</span>
-              Categories
-            </Link>
-
-            <Link
-              href="/budgets"
-              className="flex items-center gap-3 rounded-xl bg-[#e4f6ed] px-4 py-3 text-sm font-semibold text-[#16876b]"
-            >
-              <span className="text-lg">◷</span>
-              Budgets
-            </Link>
-
-            <Link
-              href="/financial-goals"
-              className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#849890] transition hover:bg-[#e4f6ed] hover:text-[#16876b]"
-            >
-              <span className="text-lg">◎</span>
-              Financial Goals
-            </Link>
-
-            <div className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#849890] opacity-60">
-              <span className="text-lg">▤</span>
-              Reports
-              <span className="ml-auto text-[9px]">SOON</span>
-            </div>
-          </nav>
-
-          <div className="mt-auto rounded-2xl bg-[#f0f8f3] p-4">
-            <div className="text-sm font-semibold text-[#397d65]">
+          <div className="mt-auto rounded-2xl bg-gradient-to-br from-[#e2f6ec] to-[#e6efff] p-5">
+            <div className="text-sm font-semibold text-[#285448]">
               Small steps matter
             </div>
-            <p className="mt-2 text-xs leading-5 text-[#829189]">
+            <p className="mt-2 text-xs leading-5 text-[#78948c]">
               Keep an eye on your spending and make your money work for you.
             </p>
           </div>
+          <button
+            type="button"
+            onClick={handleSignOut}
+            disabled={signingOut}
+            className="mt-5 rounded-xl px-4 py-3 text-left text-sm font-semibold text-[#82958f] transition hover:bg-[#f5faf8] hover:text-[#16876b] disabled:opacity-50"
+          >
+            {signingOut ? "Signing out..." : "Sign out"}
+          </button>
         </aside>
 
         <main className="min-w-0 flex-1">
